@@ -3,571 +3,665 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>World Countries 50 Marble ASMR</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>60 World Countries - Neon Marble Arena</title>
+
 <style>
 *{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#050b16;color:#fff;font-family:Arial,system-ui,sans-serif}
-#app{position:relative;width:100%;height:100dvh;overflow:hidden;background:radial-gradient(ellipse at center,#142b43,#050b16 75%)}
-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-header{position:absolute;top:env(safe-area-inset-top,8px);width:100%;text-align:center;padding:10px;pointer-events:none;text-shadow:0 2px 12px #000}
-.kicker{font-size:10px;letter-spacing:3px;color:#6deaff;font-weight:900}
-h1{font-size:clamp(21px,6vw,30px);margin:5px 0;letter-spacing:1px}
-.sub{font-size:9px;letter-spacing:2px;color:#b6d8e8}
-#status{position:absolute;top:105px;left:12px;right:12px;display:flex;justify-content:space-between;gap:8px}
-.pill{background:#071b2be8;border:1px solid #4ddfff88;border-radius:30px;padding:8px 11px;font-size:10px;box-shadow:0 0 15px #27dfff22}
-.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#ff456a;margin-right:6px}
-#countryCard{position:absolute;top:145px;left:50%;transform:translateX(-50%);width:min(78vw,300px);text-align:center;padding:9px;border-radius:15px;background:#081c2be8;border:1px solid #55dfff77;box-shadow:0 8px 30px #0008;pointer-events:none}
-#cardLabel{font-size:9px;letter-spacing:2px;color:#73eaff;font-weight:bold}
-#flag{font-size:34px;margin:2px}
-#countryName{font-size:20px;font-weight:900}
-#countryCount{font-size:10px;color:#b8d4e2;margin-top:3px}
-#announce{position:absolute;top:31%;left:50%;transform:translate(-50%,-50%);font-size:clamp(22px,7vw,38px);font-weight:1000;text-shadow:0 0 20px #31dfff,0 3px 8px #000;white-space:nowrap;opacity:0;transition:opacity .2s;pointer-events:none}
-#bottom{position:absolute;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end}
-#progressBox{background:#071725ed;border:1px solid #4ddfff66;border-radius:13px;padding:10px;min-width:0}
-#progressText{display:flex;justify-content:space-between;font-size:10px;margin-bottom:7px;color:#d9f5ff}
-#bar{height:7px;background:#1a3447;border-radius:9px;overflow:hidden}
-#fill{height:100%;width:0;background:linear-gradient(90deg,#19bfe9,#a0f8ff,#ffd36a);transition:width .3s}
-#last{font-size:10px;color:#a9c6d7;margin-top:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.controls{display:flex;flex-direction:column;gap:6px}
-button{border:1px solid #61eaff99;border-radius:10px;background:linear-gradient(135deg,#12405a,#102034);color:white;font-size:10px;font-weight:900;padding:11px 12px;min-width:88px;cursor:pointer}
-button.primary{background:linear-gradient(135deg,#078eaf,#155276)}
-#overlay,#result{position:absolute;inset:0;z-index:5;background:#020712d9;backdrop-filter:blur(7px);display:flex;align-items:center;justify-content:center;padding:20px}
-.dialog{width:min(90vw,390px);text-align:center;padding:23px 18px;border:1px solid #62eaff88;border-radius:22px;background:linear-gradient(145deg,#122c42,#080f1d);box-shadow:0 20px 80px #000b}
-.dialog h2{font-size:23px;line-height:1.2;margin:8px 0}
-.dialog p{font-size:12px;line-height:1.55;color:#b9cfdd}
-.bigflag{font-size:45px}
-#result{display:none;z-index:6}
-#resultList{max-height:35vh;overflow:auto;text-align:left;font-size:12px;line-height:1.8}
-#soundNote{font-size:9px;color:#8da9ba;margin-top:10px}
-@media(min-aspect-ratio:1/1){
- #app{width:min(100vw,56.25vh);margin:auto;border-left:1px solid #28475d;border-right:1px solid #28475d}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#050711;color:#fff;font-family:Arial,Helvetica,sans-serif}
+button{font-family:inherit;cursor:pointer}
+#app{position:relative;width:100%;height:100%;overflow:hidden;background:radial-gradient(ellipse at center,#11172c 0%,#070a15 60%,#03040a 100%)}
+#gameCanvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.screen{position:absolute;inset:0;z-index:5}
+.hidden{display:none!important}
+
+/* START SCREEN */
+#intro{display:flex;flex-direction:column;align-items:center;padding:22px 14px 18px;background:linear-gradient(180deg,rgba(5,8,20,.97),rgba(7,10,24,.92))}
+.logo{font-size:clamp(25px,6vw,42px);font-weight:1000;letter-spacing:2px;text-align:center;color:#fff;text-shadow:0 0 10px #00d9ff,0 0 25px #0077ff}
+.subtitle{color:#9eb5d5;font-size:12px;letter-spacing:4px;margin-top:7px;text-align:center}
+.intro-info{color:#8b9bb9;font-size:12px;margin:12px 0 14px;text-align:center}
+.country-grid{width:min(100%,760px);flex:1;min-height:0;overflow-y:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 10px;padding:4px 5px 15px;align-content:start}
+.country-row{min-height:32px;display:flex;align-items:center;gap:8px;padding:5px 9px;border:1px solid rgba(70,130,220,.22);border-radius:7px;background:rgba(17,28,54,.62);font-size:12px;color:#e8f2ff}
+.country-row .flag{font-size:18px;line-height:1}
+.country-row .number{color:#60799e;font-size:10px;min-width:17px}
+.start-button{flex-shrink:0;width:min(90%,390px);padding:17px 20px;border:1px solid #58edff;border-radius:12px;color:#00101b;background:linear-gradient(90deg,#00d9ff,#38f5c5);font-weight:1000;font-size:19px;letter-spacing:2px;box-shadow:0 0 18px #00cfff,0 0 45px #007dff66}
+.start-button:active{transform:scale(.97)}
+.intro-foot{color:#64799c;font-size:10px;margin-top:10px;letter-spacing:1px}
+
+/* GAME HUD */
+#hud{pointer-events:none}
+.top-hud{position:absolute;top:env(safe-area-inset-top,8px);left:0;right:0;display:flex;justify-content:center;gap:9px;padding:10px 9px}
+.stat{min-width:85px;padding:8px 11px;text-align:center;border:1px solid rgba(0,210,255,.45);border-radius:9px;background:rgba(4,10,25,.83);box-shadow:0 0 12px #008cff35}
+.stat strong{display:block;font-size:20px;color:#fff;font-variant-numeric:tabular-nums}
+.stat span{font-size:9px;letter-spacing:1.4px;color:#8db9e9}
+#roundLabel{position:absolute;top:67px;left:0;right:0;text-align:center;font-size:11px;letter-spacing:3px;color:#83cfff;text-shadow:0 0 9px #008cff}
+#announcement{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:90%;text-align:center;font-size:clamp(28px,8vw,62px);font-weight:1000;letter-spacing:3px;color:#fff;text-shadow:0 0 12px #00d9ff,0 0 35px #006eff;pointer-events:none}
+#announcement small{display:block;font-size:15px;letter-spacing:2px;margin-top:8px;color:#b8eaff}
+.bottom-area{position:absolute;left:0;right:0;bottom:calc(10px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:center;gap:10px;padding:0 10px}
+.audience{width:min(96%,570px);text-align:center;padding:9px 8px;border:1px solid rgba(0,213,255,.45);border-radius:8px;background:rgba(4,10,25,.86);font-size:clamp(10px,2.6vw,13px);font-weight:bold;letter-spacing:1px;color:#e4f8ff;text-shadow:0 0 8px #00aaff}
+.controls{display:flex;justify-content:center;gap:10px;pointer-events:auto}
+.control-btn{min-width:112px;padding:11px 16px;border-radius:8px;border:1px solid #1ba9e7;background:rgba(6,19,42,.94);color:#dff8ff;font-size:12px;font-weight:bold;letter-spacing:1px;box-shadow:0 0 12px #008cff45}
+.control-btn:active{transform:scale(.96)}
+#pauseBtn{border-color:#ffd166;color:#ffe4a0}
+#fullscreenBtn{border-color:#00e6c0;color:#a5ffed}
+#sessionEnd{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#030713eF;z-index:8;text-align:center;padding:25px}
+.end-card{max-width:430px;padding:30px 20px;border:1px solid #00dfff;border-radius:16px;background:#0b1730;box-shadow:0 0 35px #007bff77}
+.end-card h2{font-size:30px;color:#5df5ff}
+.end-card p{color:#b5c8e8;line-height:1.6}
+.end-card button{margin-top:15px;padding:14px 25px;border:0;border-radius:9px;background:#00d9ff;color:#00101b;font-weight:900}
+@media(min-width:700px){
+ .country-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .stat{min-width:115px}
 }
 </style>
 </head>
+
 <body>
 <div id="app">
-<canvas id="game"></canvas>
-<header>
- <div class="kicker">GLOBAL ASMR PHYSICS SERIES</div>
- <h1>WORLD COUNTRIES</h1>
- <div class="sub">50 MARBLE DROP CHALLENGE</div>
-</header>
-<div id="status">
- <div class="pill"><span class="dot"></span><span id="mode">READY TO DROP</span></div>
- <div class="pill">ROUND <b id="round">01</b> · <b id="count">00</b>/50</div>
-</div>
-<div id="countryCard">
- <div id="cardLabel">UP NEXT</div>
- <div id="flag">🌍</div>
- <div id="countryName">50 COUNTRIES</div>
- <div id="countryCount">One by one · 3D physics challenge</div>
-</div>
-<div id="announce"></div>
-<div id="bottom">
- <div id="progressBox">
-  <div id="progressText"><span>STACK PROGRESS</span><b id="percent">0%</b></div>
-  <div id="bar"><div id="fill"></div></div>
-  <div id="last">Waiting for the first country...</div>
- </div>
- <div class="controls">
-  <button id="sound">SOUND: ON</button>
-  <button id="pause">PAUSE</button>
-  <button id="restart">RESTART</button>
- </div>
-</div>
-<div id="overlay">
- <div class="dialog">
-  <div class="bigflag">🌍</div>
-  <div class="kicker">50 COUNTRIES · ONE STACK</div>
-  <h2>WORLD COUNTRIES<br>MARBLE DROP</h2>
-  <p>50 country flag marbles will drop one by one. Hear each country name, watch the glass-like marbles bounce and stack. Every round has a new random order.</p>
-  <button class="primary" id="start">START LIVE SESSION</button>
-  <div id="soundNote">Sound and voice activate after pressing Start. Internet connection is required.</div>
+ <canvas id="gameCanvas"></canvas>
+
+ <section id="intro" class="screen">
+  <div class="logo">60 WORLD COUNTRIES</div>
+  <div class="subtitle">NEON MARBLE ELIMINATION ARENA</div>
+  <div class="intro-info">60 COUNTRIES · ONE OPEN ARENA · ONE WINNER</div>
+  <div id="countryGrid" class="country-grid"></div>
+  <button id="startBtn" class="start-button">▶ START GAME</button>
+  <div class="intro-foot">WATCH THE MARBLES · PICK YOUR COUNTRY · WHO WILL WIN?</div>
+ </section>
+
+ <section id="hud" class="screen hidden">
+  <div class="top-hud">
+   <div class="stat"><strong id="aliveCount">60</strong><span>ALIVE</span></div>
+   <div class="stat"><strong id="timer">60:00</strong><span>SESSION TIME</span></div>
+   <div class="stat"><strong id="outCount">0</strong><span>ELIMINATED</span></div>
+  </div>
+  <div id="roundLabel">ROUND 1</div>
+  <div id="announcement"></div>
+  <div class="bottom-area">
+   <div class="audience">WHERE ARE YOU WATCHING FROM? COMMENT YOUR COUNTRY BELOW!</div>
+   <div class="controls">
+    <button id="pauseBtn" class="control-btn">Ⅱ PAUSE</button>
+    <button id="fullscreenBtn" class="control-btn">⛶ FULL SCREEN</button>
+   </div>
+  </div>
+ </section>
+
+ <div id="sessionEnd" class="hidden">
+  <div class="end-card">
+   <h2>SESSION COMPLETE</h2>
+   <p>Your 60-country marble championship has finished.</p>
+   <button id="restartBtn">START NEW SESSION</button>
+  </div>
  </div>
 </div>
-<div id="result">
- <div class="dialog">
-  <div class="kicker">CHALLENGE COMPLETE</div>
-  <div class="bigflag">🏆</div>
-  <h2>50 COUNTRIES DROPPED!</h2>
-  <p id="summary">The stack is complete.</p>
-  <div id="resultList"></div>
-  <button class="primary" id="next">START NEXT ROUND</button>
- </div>
-</div>
-</div>
+
+<script type="importmap">
+{
+ "imports":{
+  "three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+ }
+}
+</script>
 
 <script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+import * as THREE from "three";
 
+/* COUNTRY LIST */
 const countries=[
-['India','🇮🇳'],['United States','🇺🇸'],['Japan','🇯🇵'],['Brazil','🇧🇷'],['Germany','🇩🇪'],
-['France','🇫🇷'],['United Kingdom','🇬🇧'],['Canada','🇨🇦'],['Australia','🇦🇺'],['Italy','🇮🇹'],
-['Mexico','🇲🇽'],['South Korea','🇰🇷'],['China','🇨🇳'],['Spain','🇪🇸'],['Argentina','🇦🇷'],
-['Portugal','🇵🇹'],['Netherlands','🇳🇱'],['Switzerland','🇨🇭'],['Sweden','🇸🇪'],['Norway','🇳🇴'],
-['Denmark','🇩🇰'],['Finland','🇫🇮'],['Turkey','🇹🇷'],['Saudi Arabia','🇸🇦'],['United Arab Emirates','🇦🇪'],
-['South Africa','🇿🇦'],['Egypt','🇪🇬'],['Nigeria','🇳🇬'],['Kenya','🇰🇪'],['Morocco','🇲🇦'],
-['Thailand','🇹🇭'],['Vietnam','🇻🇳'],['Indonesia','🇮🇩'],['Malaysia','🇲🇾'],['Singapore','🇸🇬'],
-['Philippines','🇵🇭'],['New Zealand','🇳🇿'],['Ukraine','🇺🇦'],['Poland','🇵🇱'],['Greece','🇬🇷'],
-['Ireland','🇮🇪'],['Belgium','🇧🇪'],['Austria','🇦🇹'],['Pakistan','🇵🇰'],['Bangladesh','🇧🇩'],
-['Sri Lanka','🇱🇰'],['Nepal','🇳🇵'],['Chile','🇨🇱'],['Colombia','🇨🇴'],['Peru','🇵🇪']
+["USA","🇺🇸","us"],["India","🇮🇳","in"],["China","🇨🇳","cn"],
+["Russia","🇷🇺","ru"],["UK","🇬🇧","gb"],["Australia","🇦🇺","au"],
+["Mexico","🇲🇽","mx"],["Israel","🇮🇱","il"],["Italy","🇮🇹","it"],
+["Spain","🇪🇸","es"],["Germany","🇩🇪","de"],["France","🇫🇷","fr"],
+["Greece","🇬🇷","gr"],["Brazil","🇧🇷","br"],["Canada","🇨🇦","ca"],
+["Nepal","🇳🇵","np"],["Turkey","🇹🇷","tr"],["UAE","🇦🇪","ae"],
+["Saudi Arabia","🇸🇦","sa"],["Japan","🇯🇵","jp"],["Indonesia","🇮🇩","id"],
+["Philippines","🇵🇭","ph"],["Thailand","🇹🇭","th"],["South Korea","🇰🇷","kr"],
+["Vietnam","🇻🇳","vn"],["Norway","🇳🇴","no"],["Sweden","🇸🇪","se"],
+["Singapore","🇸🇬","sg"],["Poland","🇵🇱","pl"],["Ukraine","🇺🇦","ua"],
+["Portugal","🇵🇹","pt"],["Argentina","🇦🇷","ar"],["Morocco","🇲🇦","ma"],
+["South Africa","🇿🇦","za"],["Nigeria","🇳🇬","ng"],["DR Congo","🇨🇩","cd"],
+["Armenia","🇦🇲","am"],["Iran","🇮🇷","ir"],["Pakistan","🇵🇰","pk"],
+["Bangladesh","🇧🇩","bd"],["Egypt","🇪🇬","eg"],["Jordan","🇯🇴","jo"],
+["Algeria","🇩🇿","dz"],["Myanmar","🇲🇲","mm"],["Kazakhstan","🇰🇿","kz"],
+["Kenya","🇰🇪","ke"],["Tanzania","🇹🇿","tz"],["Sudan","🇸🇩","sd"],
+["Angola","🇦🇴","ao"],["Ethiopia","🇪🇹","et"],["Libya","🇱🇾","ly"],
+["Niger","🇳🇪","ne"],["Azerbaijan","🇦🇿","az"],["Netherlands","🇳🇱","nl"],
+["Switzerland","🇨🇭","ch"],["Ireland","🇮🇪","ie"],["New Zealand","🇳🇿","nz"],
+["Malaysia","🇲🇾","my"],["Sri Lanka","🇱🇰","lk"],["Ghana","🇬🇭","gh"]
 ];
 
-const $=id=>document.getElementById(id);
-const app=$('app'),canvas=$('game');
-const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio,2));
-renderer.setSize(app.clientWidth,app.clientHeight,false);
-renderer.shadowMap.enabled=true;
-renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-renderer.outputColorSpace=THREE.SRGBColorSpace;
-
-const scene=new THREE.Scene();
-scene.fog=new THREE.Fog(0x07111f,24,55);
-
-const camera=new THREE.PerspectiveCamera(35,app.clientWidth/app.clientHeight,.1,100);
-camera.position.set(9,15,31);
-camera.lookAt(0,12,0);
-
-scene.add(new THREE.HemisphereLight(0xc8edff,0x182338,2.1));
-const key=new THREE.DirectionalLight(0xffffff,3);
-key.position.set(-8,20,12);
-key.castShadow=true;
-key.shadow.mapSize.set(1024,1024);
-scene.add(key);
-
-const blueLight=new THREE.PointLight(0x29dfff,100,40);
-blueLight.position.set(7,15,-5);
-scene.add(blueLight);
-const goldLight=new THREE.PointLight(0xffbd65,65,30);
-goldLight.position.set(-7,7,8);
-scene.add(goldLight);
-
-const material=(color,metal=0,rough=.25)=>new THREE.MeshStandardMaterial({
- color,metalness:metal,roughness:rough
+/* SHOW COUNTRY LIST */
+const countryGrid=document.getElementById("countryGrid");
+countries.forEach((c,i)=>{
+ const row=document.createElement("div");
+ row.className="country-row";
+ row.innerHTML=`<span class="number">${String(i+1).padStart(2,"0")}</span><span class="flag">${c[1]}</span><span>${c[0]}</span>`;
+ countryGrid.appendChild(row);
 });
 
+/* THREE.JS SCENE */
+const canvas=document.getElementById("gameCanvas");
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.25;
+
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x050711);
+
+const camera=new THREE.OrthographicCamera(-10,10,10,-10,0.1,100);
+camera.position.set(0,22,0);
+camera.lookAt(0,0,0);
+
+scene.add(new THREE.AmbientLight(0xffffff,1.5));
+const keyLight=new THREE.DirectionalLight(0xffffff,2.4);
+keyLight.position.set(-5,12,7);
+scene.add(keyLight);
+
+const blueLight=new THREE.PointLight(0x00bfff,25,25);
+blueLight.position.set(-5,5,0);
+scene.add(blueLight);
+const pinkLight=new THREE.PointLight(0xff00c8,18,25);
+pinkLight.position.set(5,5,0);
+scene.add(pinkLight);
+
+/* ARENA SETTINGS */
+const ARENA_R=8.1;
+const GAP_CENTER=0;
+const GAP_SIZE=0.78;
+const MARBLE_R=0.31;
+const WALL_SEGMENTS=150;
+const marbles=[];
+let roundNumber=0;
+let alive=60;
+let eliminated=0;
+let sessionRemaining=3600;
+let gameState="intro";
+let paused=false;
+let lastFrame=0;
+let roundWait=0;
+let countdown=0;
+let countdownNumber=3;
+let winnerName="";
+let winnerFlag="";
+let audioContext=null;
+let soundEnabled=true;
+
 const floor=new THREE.Mesh(
- new THREE.CylinderGeometry(7,7,.45,64),
- material(0x102238,.6,.3)
+ new THREE.CircleGeometry(ARENA_R+1.8,100),
+ new THREE.MeshStandardMaterial({color:0x080e20,roughness:.8,metalness:.25})
 );
-floor.position.y=-.3;
-floor.receiveShadow=true;
+floor.rotation.x=-Math.PI/2;
+floor.position.y=-.08;
 scene.add(floor);
 
-const floorRing=new THREE.Mesh(
- new THREE.TorusGeometry(7,.07,12,100),
- new THREE.MeshBasicMaterial({color:0x35dfff})
-);
-floorRing.rotation.x=Math.PI/2;
-floorRing.position.y=-.05;
-scene.add(floorRing);
+/* ARENA NEON RING */
+const ringGroup=new THREE.Group();
+scene.add(ringGroup);
 
-// Transparent vertical stacking chamber
-const tube=new THREE.Mesh(
- new THREE.CylinderGeometry(2.65,2.65,31,48,1,true),
- new THREE.MeshPhysicalMaterial({
-  color:0x8beaff,transparent:true,opacity:.13,
-  roughness:.08,metalness:.2,side:THREE.DoubleSide
- })
-);
-tube.position.y=15.3;
-scene.add(tube);
+const ringPoints=[];
+for(let i=0;i<=240;i++){
+ const a=i/240*Math.PI*2;
+ ringPoints.push(new THREE.Vector3(Math.cos(a)*ARENA_R,.12,Math.sin(a)*ARENA_R));
+}
+const ringGeometry=new THREE.BufferGeometry().setFromPoints(ringPoints);
+const ringLine=new THREE.Line(ringGeometry,new THREE.LineBasicMaterial({color:0x00dfff}));
+ringGroup.add(ringLine);
 
-for(const y of [.1,30.6]){
- const ring=new THREE.Mesh(
-  new THREE.TorusGeometry(2.65,.06,10,64),
-  new THREE.MeshBasicMaterial({color:0x62eaff})
- );
- ring.rotation.x=Math.PI/2;
- ring.position.y=y;
- scene.add(ring);
+const glowRing=new THREE.Mesh(
+ new THREE.TorusGeometry(ARENA_R,.035,8,220),
+ new THREE.MeshBasicMaterial({color:0x008cff,transparent:true,opacity:.5})
+);
+glowRing.rotation.x=Math.PI/2;
+glowRing.position.y=.13;
+ringGroup.add(glowRing);
+
+/* WALL SEGMENTS: LEAVE ONE OPENING ON THE RIGHT */
+const wallMaterial=new THREE.MeshStandardMaterial({
+ color:0x123b62,emissive:0x006dff,emissiveIntensity:1.3,
+ metalness:.65,roughness:.3
+});
+const wallGroup=new THREE.Group();
+scene.add(wallGroup);
+
+for(let i=0;i<WALL_SEGMENTS;i++){
+ const angle=(i+.5)/WALL_SEGMENTS*Math.PI*2;
+ let diff=Math.atan2(Math.sin(angle-GAP_CENTER),Math.cos(angle-GAP_CENTER));
+ if(Math.abs(diff)<GAP_SIZE/2) continue;
+
+ const length=(Math.PI*2*ARENA_R)/WALL_SEGMENTS*1.08;
+ const wall=new THREE.Mesh(new THREE.BoxGeometry(length,.8,.22),wallMaterial);
+ wall.position.set(Math.cos(angle)*ARENA_R,.34,Math.sin(angle)*ARENA_R);
+ wall.rotation.y=-angle;
+ wallGroup.add(wall);
+}
+const gapMarker=new THREE.Group();
+scene.add(gapMarker);
+const markerMat=new THREE.MeshBasicMaterial({color:0xff3b85});
+for(const side of [-1,1]){
+ const a=side*GAP_SIZE/2;
+ const marker=new THREE.Mesh(new THREE.BoxGeometry(.13,.95,.3),markerMat);
+ marker.position.set(Math.cos(a)*ARENA_R,.35,Math.sin(a)*ARENA_R);
+ marker.rotation.y=-a;
+ gapMarker.add(marker);
 }
 
-// Drop inlet
-const inlet=new THREE.Mesh(
- new THREE.CylinderGeometry(.85,1.5,3,40,1,true),
- new THREE.MeshPhysicalMaterial({
-  color:0x62eaff,transparent:true,opacity:.22,
-  side:THREE.DoubleSide,metalness:.3
- })
-);
-inlet.position.y=32;
-scene.add(inlet);
-
-const grid=new THREE.GridHelper(30,30,0x1c6680,0x12334a);
-grid.position.y=-.08;
+/* SMALL FLOOR GRID */
+const grid=new THREE.GridHelper(22,22,0x14345a,0x10213b);
+grid.position.y=-.055;
 scene.add(grid);
 
-// Background stars
-const starPositions=[];
-for(let i=0;i<180;i++){
- starPositions.push((Math.random()-.5)*40,Math.random()*36,(Math.random()-.5)*25-7);
-}
-const starGeo=new THREE.BufferGeometry();
-starGeo.setAttribute('position',new THREE.Float32BufferAttribute(starPositions,3));
-scene.add(new THREE.Points(starGeo,new THREE.PointsMaterial({
- color:0x8beaff,size:.06,transparent:true,opacity:.7
-})));
+/* FLAG TEXTURES */
+const textureLoader=new THREE.TextureLoader();
+textureLoader.crossOrigin="anonymous";
+const flagCache=new Map();
 
-const R=.62;
-const D=R*2;
-const sphereGeo=new THREE.SphereGeometry(R,40,32);
-let balls=[],order=[],history=[];
-let round=1,index=0,dropped=0,running=false,paused=false;
-let dropTimer=0,announcementTimer=0,soundOn=true;
-let audio=null;
-
-function flagTexture(flag,name){
- const c=document.createElement('canvas');
+function makeFallbackTexture(country){
+ const c=document.createElement("canvas");
  c.width=512;c.height=256;
- const ctx=c.getContext('2d');
- ctx.fillStyle='#fff';ctx.fillRect(0,0,512,256);
- ctx.font='190px "Apple Color Emoji","Noto Color Emoji",sans-serif';
- ctx.textAlign='center';ctx.textBaseline='middle';
- ctx.fillText(flag,256,117);
- ctx.fillStyle='rgba(4,13,25,.9)';
- ctx.fillRect(0,210,512,46);
- ctx.fillStyle='#fff';
- ctx.font='bold 27px Arial';
- ctx.fillText(name.toUpperCase(),256,236);
- const tex=new THREE.CanvasTexture(c);
- tex.colorSpace=THREE.SRGBColorSpace;
- return tex;
+ const ctx=c.getContext("2d");
+ ctx.fillStyle="#182846";ctx.fillRect(0,0,512,256);
+ ctx.fillStyle="#ffffff";ctx.font="bold 100px Arial";
+ ctx.textAlign="center";ctx.textBaseline="middle";
+ ctx.fillText(country[1],256,128);
+ const t=new THREE.CanvasTexture(c);
+ t.colorSpace=THREE.SRGBColorSpace;
+ return t;
+}
+function getFlagTexture(country){
+ const code=country[2];
+ if(flagCache.has(code)) return flagCache.get(code);
+ const fallback=makeFallbackTexture(country);
+ flagCache.set(code,fallback);
+ textureLoader.load(
+  `https://flagcdn.com/w640/${code}.png`,
+  texture=>{
+   texture.colorSpace=THREE.SRGBColorSpace;
+   texture.anisotropy=renderer.capabilities.getMaxAnisotropy();
+   flagCache.set(code,texture);
+   const marble=marbles.find(m=>m.country[2]===code);
+   if(marble) marble.mesh.material.map=texture,marble.mesh.material.needsUpdate=true;
+  },
+  undefined,
+  ()=>{}
+ );
+ return fallback;
 }
 
-function createBall(item,n){
- const group=new THREE.Group();
- const shell=new THREE.Mesh(sphereGeo,new THREE.MeshPhysicalMaterial({
-  color:0xffffff,metalness:.08,roughness:.08,
-  transmission:.12,thickness:.5,clearcoat:1
- }));
- shell.castShadow=true;
- shell.receiveShadow=true;
- group.add(shell);
+/* MARBLE CREATION */
+function createMarble(country,index,x,z){
+ const geometry=new THREE.SphereGeometry(MARBLE_R,32,24);
+ const material=new THREE.MeshStandardMaterial({
+  map:getFlagTexture(country),roughness:.25,metalness:.12
+ });
+ const mesh=new THREE.Mesh(geometry,material);
+ mesh.position.set(x,MARBLE_R,z);
+ mesh.castShadow=true;
+ scene.add(mesh);
 
- const badge=new THREE.Mesh(
-  new THREE.SphereGeometry(R*.72,32,24),
-  new THREE.MeshBasicMaterial({
-   map:flagTexture(item[1],item[0]),
-   transparent:true,depthWrite:false
-  })
+ const glow=new THREE.Mesh(
+  new THREE.SphereGeometry(MARBLE_R*1.08,20,16),
+  new THREE.MeshBasicMaterial({color:0x42dfff,transparent:true,opacity:.075,side:THREE.BackSide})
  );
- badge.scale.set(1,.68,.23);
- badge.position.z=R*.72;
- group.add(badge);
+ mesh.add(glow);
 
- const halo=new THREE.Mesh(
-  new THREE.TorusGeometry(R*.91,.022,8,40),
-  new THREE.MeshBasicMaterial({
-   color:new THREE.Color().setHSL(n/50,.8,.65)
-  })
- );
- halo.position.z=.08;
- group.add(halo);
-
- scene.add(group);
- return {
-  group,item,
-  vel:new THREE.Vector3(),
-  settled:false,
-  spin:new THREE.Vector3(Math.random()*2,Math.random()*2,Math.random()*2)
+ const speed=2.2+Math.random()*2.4;
+ const angle=Math.random()*Math.PI*2;
+ const marble={
+  country,mesh,x,z,
+  vx:Math.cos(angle)*speed,
+  vz:Math.sin(angle)*speed,
+  spinX:(Math.random()-.5)*5,
+  spinZ:(Math.random()-.5)*5,
+  active:true,
+  id:index
  };
+ marbles.push(marble);
+ return marble;
 }
 
-function shuffle(a){
- for(let i=a.length-1;i>0;i--){
-  const j=Math.floor(Math.random()*(i+1));
-  [a[i],a[j]]=[a[j],a[i]];
+/* SIMPLE ARCADE PHYSICS */
+function spawnPositions(){
+ const positions=[];
+ const minDistance=MARBLE_R*2.25;
+ let attempts=0;
+ while(positions.length<countries.length && attempts<30000){
+  attempts++;
+  const angle=Math.random()*Math.PI*2;
+  const radius=Math.sqrt(Math.random())*(ARENA_R-1.2);
+  const x=Math.cos(angle)*radius;
+  const z=Math.sin(angle)*radius;
+  if(positions.every(p=>(p.x-x)**2+(p.z-z)**2>minDistance**2)){
+   positions.push({x,z});
+  }
  }
- return a;
+ if(positions.length<countries.length){
+  for(let i=positions.length;i<countries.length;i++){
+   const a=i/countries.length*Math.PI*2;
+   positions.push({x:Math.cos(a)*5,z:Math.sin(a)*5});
+  }
+ }
+ return positions;
 }
 
-function showCountry(item,label='UP NEXT'){
- $('cardLabel').textContent=label;
- $('flag').textContent=item?item[1]:'🏆';
- $('countryName').textContent=item?item[0]:'ALL COUNTRIES';
- $('countryCount').textContent=item?
- `COUNTRY ${dropped+1} OF 50`:'CHALLENGE COMPLETE';
-}
-
-function audioTone(freq,duration,type='sine',volume=.04,delay=0){
- if(!soundOn)return;
+function playTone(freq=500,duration=.08,type="sine",volume=.045){
+ if(!soundEnabled)return;
  try{
-  audio ||= new (window.AudioContext||window.webkitAudioContext)();
-  const osc=audio.createOscillator();
-  const gain=audio.createGain();
-  const t=audio.currentTime+delay;
+  if(!audioContext) audioContext=new (window.AudioContext||window.webkitAudioContext)();
+  if(audioContext.state==="suspended")audioContext.resume();
+  const osc=audioContext.createOscillator();
+  const gain=audioContext.createGain();
   osc.type=type;
-  osc.frequency.setValueAtTime(freq,t);
-  gain.gain.setValueAtTime(.0001,t);
-  gain.gain.exponentialRampToValueAtTime(volume,t+.015);
-  gain.gain.exponentialRampToValueAtTime(.0001,t+duration);
-  osc.connect(gain);gain.connect(audio.destination);
-  osc.start(t);osc.stop(t+duration+.03);
+  osc.frequency.setValueAtTime(freq,audioContext.currentTime);
+  gain.gain.setValueAtTime(volume,audioContext.currentTime);
+  gain.gain.exponentialRampToValueAtTime(.001,audioContext.currentTime+duration);
+  osc.connect(gain);gain.connect(audioContext.destination);
+  osc.start();osc.stop(audioContext.currentTime+duration);
  }catch(e){}
 }
 
-function impact(power=1){
- audioTone(190+Math.random()*100,.15,'triangle',.065*power);
- audioTone(650+Math.random()*450,.08,'sine',.025*power,.015);
+function speakCountry(name){
+ if(!("speechSynthesis" in window))return;
+ try{
+  speechSynthesis.cancel();
+  const utterance=new SpeechSynthesisUtterance(name+" eliminated");
+  utterance.lang="en-US";
+  utterance.rate=1;
+  utterance.pitch=1.05;
+  utterance.volume=.8;
+  speechSynthesis.speak(utterance);
+ }catch(e){}
 }
 
-function speak(name){
- if(!soundOn)return;
- if(!('speechSynthesis' in window))return;
- speechSynthesis.cancel();
- const utterance=new SpeechSynthesisUtterance(name);
- utterance.lang='en-US';
- utterance.rate=.88;
- utterance.pitch=1;
- utterance.volume=.9;
- speechSynthesis.speak(utterance);
+function clearMarbles(){
+ for(const m of marbles){
+  scene.remove(m.mesh);
+  m.mesh.geometry.dispose();
+  m.mesh.material.dispose();
+ }
+ marbles.length=0;
 }
 
-function announce(text){
- $('announce').textContent=text.toUpperCase();
- $('announce').style.opacity='1';
- announcementTimer=1.7;
+function startRound(){
+ clearMarbles();
+ roundNumber++;
+ alive=countries.length;
+ eliminated=0;
+ winnerName="";
+ winnerFlag="";
+ const shuffled=[...countries].sort(()=>Math.random()-.5);
+ const positions=spawnPositions();
+
+ shuffled.forEach((country,i)=>{
+  createMarble(country,i,positions[i].x,positions[i].z);
+ });
+ document.getElementById("roundLabel").textContent="ROUND "+roundNumber;
+ updateHud();
+ countdownNumber=3;
+ countdown=3.6;
+ gameState="countdown";
+ showAnnouncement("3");
 }
 
-function resetRound(){
- balls.forEach(b=>scene.remove(b.group));
- balls=[];
- order=shuffle([...countries]);
- history=[];
- index=0;dropped=0;dropTimer=0;
- $('count').textContent='00';
- $('fill').style.width='0%';
- $('percent').textContent='0%';
- $('last').textContent='Waiting for the first country...';
- $('round').textContent=String(round).padStart(2,'0');
- $('result').style.display='none';
- showCountry(order[0]);
+function showAnnouncement(text,small=""){
+ const el=document.getElementById("announcement");
+ el.innerHTML=text+(small?`<small>${small}</small>`:"");
+}
+function hideAnnouncement(){
+ document.getElementById("announcement").innerHTML="";
 }
 
-function dropNext(){
- if(!running||paused||index>=50)return;
- const item=order[index];
- const ball=createBall(item,index);
- ball.group.position.set(
-  (Math.random()-.5)*.18,
-  34,
-  (Math.random()-.5)*.18
- );
- ball.vel.set((Math.random()-.5)*.12,-.2,(Math.random()-.5)*.12);
- balls.push(ball);
-
- speak(item[0]);
- showCountry(item,'NOW DROPPING');
- announce(item[0]);
- index++;
- dropped++;
-
- $('count').textContent=String(dropped).padStart(2,'0');
- $('fill').style.width=(dropped/50*100)+'%';
- $('percent').textContent=Math.round(dropped/50*100)+'%';
-
- history.unshift(item);
- $('last').textContent='JUST DROPPED: '+history.slice(0,3).map(x=>x[1]+' '+x[0]).join(' · ');
-
- dropTimer=3.4;
- audioTone(480,.08,'sine',.025);
+function eliminateMarble(m){
+ if(!m.active)return;
+ m.active=false;
+ alive--;
+ eliminated++;
+ scene.remove(m.mesh);
+ m.mesh.geometry.dispose();
+ m.mesh.material.dispose();
+ updateHud();
+ playTone(210,.2,"triangle",.07);
+ speakCountry(m.country[0]);
+ showAnnouncement("ELIMINATED",m.country[1]+" "+m.country[0]);
+ setTimeout(()=>{
+  if(gameState==="running" && alive>1)hideAnnouncement();
+ },1100);
+ if(alive===1){
+  const winner=marbles.find(v=>v.active);
+  if(winner){
+   winnerName=winner.country[0];
+   winnerFlag=winner.country[1];
+   gameState="winner";
+   roundWait=5;
+   showAnnouncement("🏆 "+winnerFlag+" "+winnerName,"ROUND WINNER");
+   playTone(660,.4,"sine",.08);
+   setTimeout(()=>playTone(880,.5,"sine",.08),300);
+  }
+ }
 }
 
-function simulate(dt){
- const maxRadius=2.65-R*.98;
+function updateHud(){
+ document.getElementById("aliveCount").textContent=alive;
+ document.getElementById("outCount").textContent=eliminated;
+}
 
- // Gravity, wall collision and floor collision
- for(const b of balls){
-  if(b.settled)continue;
+function updateTimer(){
+ const total=Math.max(0,Math.ceil(sessionRemaining));
+ const mins=Math.floor(total/60);
+ const secs=total%60;
+ document.getElementById("timer").textContent=
+  String(mins).padStart(2,"0")+":"+String(secs).padStart(2,"0");
+}
 
-  b.vel.y-=19.6*dt;
-  b.group.position.addScaledVector(b.vel,dt);
+function normalizeAngle(a){
+ return Math.atan2(Math.sin(a),Math.cos(a));
+}
+function isInGap(x,z){
+ const a=normalizeAngle(Math.atan2(z,x)-GAP_CENTER);
+ return Math.abs(a)<GAP_SIZE/2;
+}
 
-  b.group.rotation.x+=b.spin.x*dt;
-  b.group.rotation.y+=b.spin.y*dt;
+function physicsStep(dt){
+ const active=marbles.filter(m=>m.active);
 
-  const p=b.group.position;
-  const radius=Math.hypot(p.x,p.z);
+ /* MOVE AND ROTATE */
+ for(const m of active){
+  m.x+=m.vx*dt;
+  m.z+=m.vz*dt;
 
-  if(radius>maxRadius){
-   const nx=p.x/radius,nz=p.z/radius;
-   p.x=nx*maxRadius;p.z=nz*maxRadius;
-   const velocity=b.vel.x*nx+b.vel.z*nz;
-   if(velocity>0){
-    b.vel.x-=1.5*velocity*nx;
-    b.vel.z-=1.5*velocity*nz;
-    impact(.35);
-   }
+  const speed=Math.hypot(m.vx,m.vz);
+  if(speed<1.1){
+   const a=Math.random()*Math.PI*2;
+   m.vx+=Math.cos(a)*.18;
+   m.vz+=Math.sin(a)*.18;
+  }
+  const maxSpeed=6.5;
+  const newSpeed=Math.hypot(m.vx,m.vz);
+  if(newSpeed>maxSpeed){
+   m.vx=m.vx/newSpeed*maxSpeed;
+   m.vz=m.vz/newSpeed*maxSpeed;
   }
 
-  if(p.y<R){
-   p.y=R;
-   if(b.vel.y<-.5){
-    impact(Math.min(1.2,Math.abs(b.vel.y)/10));
-    b.vel.y=-b.vel.y*.22;
-    b.vel.x*=.78;b.vel.z*=.78;
+  m.mesh.position.set(m.x,MARBLE_R,m.z);
+  m.mesh.rotation.x+=m.vz*dt/MARBLE_R;
+  m.mesh.rotation.z-=m.vx*dt/MARBLE_R;
+ }
+
+ /* MARBLE-TO-MARBLE COLLISIONS */
+ for(let i=0;i<active.length;i++){
+  const a=active[i];
+  for(let j=i+1;j<active.length;j++){
+   const b=active[j];
+   let dx=b.x-a.x;
+   let dz=b.z-a.z;
+   let dist=Math.hypot(dx,dz);
+   const min=MARBLE_R*2;
+   if(dist<min){
+    if(dist<.0001){dx=.01;dz=.01;dist=.014;}
+    const nx=dx/dist,nz=dz/dist;
+    const overlap=min-dist;
+    a.x-=nx*overlap*.5;
+    a.z-=nz*overlap*.5;
+    b.x+=nx*overlap*.5;
+    b.z+=nz*overlap*.5;
+
+    const rel=(b.vx-a.vx)*nx+(b.vz-a.vz)*nz;
+    if(rel<0){
+     const impulse=-(1.75)*rel/2;
+     a.vx-=impulse*nx;
+     a.vz-=impulse*nz;
+     b.vx+=impulse*nx;
+     b.vz+=impulse*nz;
+     if(Math.random()<.045)playTone(420+Math.random()*260,.035,"square",.012);
+    }
+   }
+  }
+ }
+
+ /* OPEN RING: MARBLES CAN ESCAPE ONLY THROUGH THE GAP */
+ for(const m of active){
+  const dist=Math.hypot(m.x,m.z);
+  if(dist>ARENA_R-MARBLE_R*.25){
+   if(isInGap(m.x,m.z)){
+    if(dist>ARENA_R+MARBLE_R*1.2){
+     eliminateMarble(m);
+    }
    }else{
-    b.vel.y=0;
-   }
-  }
- }
-
- // Marble-to-marble collision response
- for(let i=0;i<balls.length;i++){
-  for(let j=i+1;j<balls.length;j++){
-   const a=balls[i],b=balls[j];
-   const pa=a.group.position,pb=b.group.position;
-   const dx=pb.x-pa.x,dy=pb.y-pa.y,dz=pb.z-pa.z;
-   const dist=Math.hypot(dx,dy,dz);
-   if(dist<=0||dist>=D)continue;
-
-   const nx=dx/dist,ny=dy/dist,nz=dz/dist;
-   const overlap=D-dist;
-   const moveA=!a.settled,moveB=!b.settled;
-
-   if(moveA&&moveB){
-    pa.x-=nx*overlap*.5;pa.y-=ny*overlap*.5;pa.z-=nz*overlap*.5;
-    pb.x+=nx*overlap*.5;pb.y+=ny*overlap*.5;pb.z+=nz*overlap*.5;
-   }else if(moveA){
-    pa.x-=nx*overlap;pa.y-=ny*overlap;pa.z-=nz*overlap;
-   }else if(moveB){
-    pb.x+=nx*overlap;pb.y+=ny*overlap;pb.z+=nz*overlap;
-   }
-
-   const relative=(b.vel.x-a.vel.x)*nx+
-    (b.vel.y-a.vel.y)*ny+(b.vel.z-a.vel.z)*nz;
-
-   if(relative<0){
-    const impulse=-relative*.48;
-    if(moveA){
-     a.vel.x-=impulse*nx;a.vel.y-=impulse*ny;a.vel.z-=impulse*nz;
+    const nx=m.x/dist,nz=m.z/dist;
+    const outward=m.vx*nx+m.vz*nz;
+    if(outward>0){
+     m.vx-=1.85*outward*nx;
+     m.vz-=1.85*outward*nz;
     }
-    if(moveB){
-     b.vel.x+=impulse*nx;b.vel.y+=impulse*ny;b.vel.z+=impulse*nz;
-    }
-    if(relative< -1.5)impact(.45);
+    const safe=ARENA_R-MARBLE_R*.65;
+    m.x=nx*safe;
+    m.z=nz*safe;
    }
   }
  }
-
- // Settle slow marbles once they are supported by the stack
- for(const b of balls){
-  if(!b.settled&&b.vel.length()<.32&&b.group.position.y<D*balls.length+2){
-   b.settled=true;
-   b.vel.set(0,0,0);
-  }
- }
 }
 
-function finish(){
- running=false;
- $('mode').textContent='ROUND COMPLETE';
- showCountry(null,'COMPLETE');
- $('summary').textContent=`All 50 country marbles have dropped. Round ${round} is complete.`;
- $('resultList').innerHTML=history.map((item,i)=>
-  `${String(50-i).padStart(2,'0')}. ${item[1]} ${item[0]}`
- ).join('<br>');
- $('result').style.display='flex';
- audioTone(523,.2,'sine',.06);
- audioTone(659,.2,'sine',.06,.2);
- audioTone(784,.35,'sine',.07,.4);
+/* GAME FLOW */
+function beginSession(){
+ sessionRemaining=3600;
+ roundNumber=0;
+ paused=false;
+ document.getElementById("intro").classList.add("hidden");
+ document.getElementById("sessionEnd").classList.add("hidden");
+ document.getElementById("hud").classList.remove("hidden");
+ document.getElementById("pauseBtn").textContent="Ⅱ PAUSE";
+ gameState="starting";
+ startRound();
+ updateTimer();
 }
 
-function start(){
- resetRound();
- running=true;paused=false;
- $('overlay').style.display='none';
- $('mode').textContent='LIVE DROP IN PROGRESS';
- $('pause').textContent='PAUSE';
- audio?.resume();
- dropNext();
+function endSession(){
+ gameState="ended";
+ paused=false;
+ hideAnnouncement();
+ document.getElementById("sessionEnd").classList.remove("hidden");
+ document.getElementById("pauseBtn").textContent="Ⅱ PAUSE";
 }
 
-$('start').onclick=()=>{
- soundOn=true;
- $('sound').textContent='SOUND: ON';
- start();
-};
-
-$('sound').onclick=()=>{
- soundOn=!soundOn;
- $('sound').textContent='SOUND: '+(soundOn?'ON':'OFF');
- if(soundOn){
-  audio ||= new (window.AudioContext||window.webkitAudioContext)();
-  audio.resume();
-  audioTone(660,.12);
- }else{
-  if('speechSynthesis' in window)speechSynthesis.cancel();
- }
-};
-
-$('pause').onclick=()=>{
- if(!running)return;
+function togglePause(){
+ if(gameState==="intro"||gameState==="ended")return;
  paused=!paused;
- $('pause').textContent=paused?'RESUME':'PAUSE';
- $('mode').textContent=paused?'PAUSED':'LIVE DROP IN PROGRESS';
-};
-
-$('restart').onclick=()=>{
- running=false;paused=false;
- start();
-};
-
-$('next').onclick=()=>{
- round++;
- start();
-};
-
-let previous=performance.now();
-
-function animate(now){
- requestAnimationFrame(animate);
- const dt=Math.min((now-previous)/1000,.025);
- previous=now;
-
- if(running&&!paused){
-  simulate(dt);
-  if(dropTimer>0){
-   dropTimer-=dt;
-   if(dropTimer<=0){
-    if(index<50){
-     dropNext();
-    }else if(balls.every(b=>b.settled)){
-     finish();
-    }else{
-     dropTimer=.5;
-    }
-   }
-  }
+ document.getElementById("pauseBtn").textContent=paused?"▶ RESUME":"Ⅱ PAUSE";
+ if(paused){
+  showAnnouncement("PAUSED","PRESS RESUME TO CONTINUE");
+ }else{
+  hideAnnouncement();
+  lastFrame=performance.now();
  }
-
- if(announcementTimer>0){
-  announcementTimer-=dt;
-  if(announcementTimer<=0)$('announce').style.opacity='0';
- }
-
- // Camera follows the growing stack
- const targetY=Math.max(9,Math.min(24,balls.length*D*.38+5));
- camera.position.y+=(targetY-camera.position.y)*.025;
- camera.position.x=Math.sin(now*.00013)*.3;
- camera.lookAt(0,Math.max(6,Math.min(22,balls.length*D*.4)),0);
-
- renderer.render(scene,camera);
 }
 
 function resize(){
- const w=app.clientWidth,h=app.clientHeight;
+ const w=window.innerWidth;
+ const h=window.innerHeight;
  renderer.setSize(w,h,false);
- camera.aspect=w/h;
+ const aspect=w/h;
+ const viewHeight=20/Math.max(aspect,.45);
+ camera.left=-10;
+ camera.right=10;
+ camera.top=viewHeight/2;
+ camera.bottom=-viewHeight/2;
  camera.updateProjectionMatrix();
 }
-new ResizeObserver(resize).observe(app);
+window.addEventListener("resize",resize);
+resize();
 
-resetRound();
+/* MAIN ANIMATION LOOP */
+function animate(now){
+ requestAnimationFrame(animate);
+ const dt=Math.min((now-lastFrame)/1000,.035)||0;
+ lastFrame=now;
+
+ if(!paused && gameState!=="intro" && gameState!=="ended"){
+  sessionRemaining-=dt;
+  if(sessionRemaining<=0){
+   sessionRemaining=0;
+   updateTimer();
+   endSession();
+  }else{
+   updateTimer();
+
+   if(gameState==="countdown"){
+    countdown-=dt;
+    const n=Math.ceil(countdown);
+    if(n!==countdownNumber && n>0){
+     countdownNumber=n;
+     showAnnouncement(String(n));
+     playTone(500,.12,"sine",.04);
+    }
+    if(countdown<=0){
+     gameState="running";
+     showAnnouncement("GO!");
+     playTone(850,.25,"sine",.06);
+     setTimeout(()=>{if(gameState==="running"&&!paused)hideAnnouncement()},700);
+    }
+   }
+   else if(gameState==="running"){
+    physicsStep(dt);
+   }
+   else if(gameState==="winner"){
+    roundWait-=dt;
+    if(roundWait<=0 && sessionRemaining>0){
+     startRound();
+    }
+   }
+  }
+ }
+
+ /* gentle ring glow animation */
+ glowRing.material.opacity=.35+Math.sin(now*.002)*.12;
+ renderer.render(scene,camera);
+}
 requestAnimationFrame(animate);
+
+/* BUTTONS */
+document.getElementById("startBtn").addEventListener("click",()=>{
+ beginSession();
+ if(document.documentElement.requestFullscreen){
+  document.documentElement.requestFullscreen().catch(()=>{});
+ }
+});
+
+document.getElementById("pauseBtn").addEventListener("click",togglePause);
+
+document.getElementById("fullscreenBtn").addEventListener("click",()=>{
+ if(!document.fullscreenElement){
+  document.documentElement.requestFullscreen?.().catch(()=>{});
+ }else{
+  document.exitFullscreen?.().catch(()=>{});
+ }
+});
+
+document.getElementById("restartBtn").addEventListener("click",()=>{
+ beginSession();
+});
+
+updateTimer();
 </script>
 </body>
 </html>
