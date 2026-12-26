@@ -3,56 +3,54 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>60 World Countries - Neon Marble Arena</title>
 
 <style>
 *{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#050711;color:#fff;font-family:Arial,Helvetica,sans-serif}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#040711;color:white;font-family:Arial,sans-serif}
 button{font-family:inherit;cursor:pointer}
-#app{position:relative;width:100%;height:100%;overflow:hidden;background:radial-gradient(ellipse at center,#11172c 0%,#070a15 60%,#03040a 100%)}
+#app{position:relative;width:100%;height:100%;overflow:hidden;background:radial-gradient(ellipse at center,#101a31 0%,#070b17 65%,#03050b 100%)}
 #gameCanvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .screen{position:absolute;inset:0;z-index:5}
 .hidden{display:none!important}
 
-/* START SCREEN */
-#intro{display:flex;flex-direction:column;align-items:center;padding:22px 14px 18px;background:linear-gradient(180deg,rgba(5,8,20,.97),rgba(7,10,24,.92))}
-.logo{font-size:clamp(25px,6vw,42px);font-weight:1000;letter-spacing:2px;text-align:center;color:#fff;text-shadow:0 0 10px #00d9ff,0 0 25px #0077ff}
-.subtitle{color:#9eb5d5;font-size:12px;letter-spacing:4px;margin-top:7px;text-align:center}
-.intro-info{color:#8b9bb9;font-size:12px;margin:12px 0 14px;text-align:center}
-.country-grid{width:min(100%,760px);flex:1;min-height:0;overflow-y:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 10px;padding:4px 5px 15px;align-content:start}
-.country-row{min-height:32px;display:flex;align-items:center;gap:8px;padding:5px 9px;border:1px solid rgba(70,130,220,.22);border-radius:7px;background:rgba(17,28,54,.62);font-size:12px;color:#e8f2ff}
-.country-row .flag{font-size:18px;line-height:1}
-.country-row .number{color:#60799e;font-size:10px;min-width:17px}
-.start-button{flex-shrink:0;width:min(90%,390px);padding:17px 20px;border:1px solid #58edff;border-radius:12px;color:#00101b;background:linear-gradient(90deg,#00d9ff,#38f5c5);font-weight:1000;font-size:19px;letter-spacing:2px;box-shadow:0 0 18px #00cfff,0 0 45px #007dff66}
-.start-button:active{transform:scale(.97)}
-.intro-foot{color:#64799c;font-size:10px;margin-top:10px;letter-spacing:1px}
+/* INTRO */
+#intro{display:flex;flex-direction:column;align-items:center;padding:20px 13px max(14px,env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(4,7,18,.98),rgba(7,12,27,.95))}
+.logo{font-size:clamp(25px,6vw,43px);font-weight:1000;letter-spacing:2px;text-align:center;text-shadow:0 0 12px #00dfff,0 0 30px #007bff}
+.subtitle{font-size:11px;letter-spacing:3px;color:#9dc9e9;margin-top:7px;text-align:center}
+.intro-info{font-size:12px;color:#8fa6c8;margin:13px 0}
+.country-grid{width:min(100%,760px);flex:1;min-height:0;overflow-y:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 9px;padding:4px 4px 15px;align-content:start}
+.country-row{display:flex;align-items:center;gap:8px;min-height:33px;padding:5px 8px;border:1px solid #29466a88;border-radius:7px;background:#101c32bb;color:#eaf5ff;font-size:12px}
+.country-row .flag{font-size:18px}
+.country-row .number{font-size:10px;color:#6e8eb8;min-width:17px}
+.start-button{flex-shrink:0;width:min(90%,390px);padding:17px;border:1px solid #64efff;border-radius:12px;color:#00101b;background:linear-gradient(90deg,#00d9ff,#42f5c2);font-size:19px;font-weight:1000;letter-spacing:2px;box-shadow:0 0 20px #00cfff88}
+.intro-foot{font-size:10px;color:#657d9f;margin-top:10px;letter-spacing:1px}
 
-/* GAME HUD */
+/* HUD */
 #hud{pointer-events:none}
-.top-hud{position:absolute;top:env(safe-area-inset-top,8px);left:0;right:0;display:flex;justify-content:center;gap:9px;padding:10px 9px}
-.stat{min-width:85px;padding:8px 11px;text-align:center;border:1px solid rgba(0,210,255,.45);border-radius:9px;background:rgba(4,10,25,.83);box-shadow:0 0 12px #008cff35}
-.stat strong{display:block;font-size:20px;color:#fff;font-variant-numeric:tabular-nums}
-.stat span{font-size:9px;letter-spacing:1.4px;color:#8db9e9}
-#roundLabel{position:absolute;top:67px;left:0;right:0;text-align:center;font-size:11px;letter-spacing:3px;color:#83cfff;text-shadow:0 0 9px #008cff}
-#announcement{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:90%;text-align:center;font-size:clamp(28px,8vw,62px);font-weight:1000;letter-spacing:3px;color:#fff;text-shadow:0 0 12px #00d9ff,0 0 35px #006eff;pointer-events:none}
-#announcement small{display:block;font-size:15px;letter-spacing:2px;margin-top:8px;color:#b8eaff}
-.bottom-area{position:absolute;left:0;right:0;bottom:calc(10px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:center;gap:10px;padding:0 10px}
-.audience{width:min(96%,570px);text-align:center;padding:9px 8px;border:1px solid rgba(0,213,255,.45);border-radius:8px;background:rgba(4,10,25,.86);font-size:clamp(10px,2.6vw,13px);font-weight:bold;letter-spacing:1px;color:#e4f8ff;text-shadow:0 0 8px #00aaff}
-.controls{display:flex;justify-content:center;gap:10px;pointer-events:auto}
-.control-btn{min-width:112px;padding:11px 16px;border-radius:8px;border:1px solid #1ba9e7;background:rgba(6,19,42,.94);color:#dff8ff;font-size:12px;font-weight:bold;letter-spacing:1px;box-shadow:0 0 12px #008cff45}
-.control-btn:active{transform:scale(.96)}
+.top-hud{position:absolute;top:max(8px,env(safe-area-inset-top));left:0;right:0;display:flex;justify-content:center;gap:8px;padding:9px}
+.stat{min-width:0;width:29%;max-width:145px;padding:8px 5px;text-align:center;border:1px solid #1688b5aa;border-radius:10px;background:#050d20e8;box-shadow:0 0 15px #008cff35}
+.stat strong{display:block;font-size:clamp(19px,5vw,28px);font-variant-numeric:tabular-nums}
+.stat span{display:block;margin-top:5px;font-size:9px;letter-spacing:1.4px;color:#9bbbe0}
+#roundLabel{position:absolute;top:91px;left:0;right:0;text-align:center;font-size:12px;letter-spacing:4px;color:#8edfff;text-shadow:0 0 12px #008cff}
+#announcement{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);width:94%;text-align:center;font-size:clamp(48px,15vw,100px);font-weight:1000;letter-spacing:2px;line-height:1.05;color:#fff;text-shadow:0 0 12px #00dfff,0 0 35px #007bff,0 0 65px #007bff;pointer-events:none}
+#announcement small{display:block;font-size:clamp(17px,4.5vw,27px);letter-spacing:2px;margin-top:12px;color:#c5efff;text-shadow:0 0 12px #00aaff}
+#announcement.elimination{font-size:clamp(27px,7vw,48px)}
+#announcement.elimination small{font-size:clamp(20px,5vw,30px)}
+.bottom-area{position:absolute;left:0;right:0;bottom:max(10px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:10px;padding:0 10px}
+.audience{width:min(96%,570px);padding:10px 8px;text-align:center;border:1px solid #1688b5aa;border-radius:9px;background:#050d20e8;color:#dff8ff;font-size:clamp(10px,2.6vw,13px);font-weight:bold;letter-spacing:1px;text-shadow:0 0 8px #00aaff}
+.controls{display:flex;gap:10px;pointer-events:auto;transition:opacity .3s}
+.control-btn{min-width:112px;padding:12px 15px;border-radius:9px;border:1px solid #1ba9e7;background:#07152beF;color:#e6faff;font-size:12px;font-weight:bold;letter-spacing:1px;box-shadow:0 0 12px #008cff45}
 #pauseBtn{border-color:#ffd166;color:#ffe4a0}
 #fullscreenBtn{border-color:#00e6c0;color:#a5ffed}
-#sessionEnd{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#030713eF;z-index:8;text-align:center;padding:25px}
+.controls.invisible{opacity:0;pointer-events:none}
+#sessionEnd{position:absolute;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;padding:20px;background:#030713ed;text-align:center}
 .end-card{max-width:430px;padding:30px 20px;border:1px solid #00dfff;border-radius:16px;background:#0b1730;box-shadow:0 0 35px #007bff77}
 .end-card h2{font-size:30px;color:#5df5ff}
 .end-card p{color:#b5c8e8;line-height:1.6}
 .end-card button{margin-top:15px;padding:14px 25px;border:0;border-radius:9px;background:#00d9ff;color:#00101b;font-weight:900}
-@media(min-width:700px){
- .country-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
- .stat{min-width:115px}
-}
+@media(min-width:700px){.country-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 </head>
 
@@ -66,7 +64,7 @@ button{font-family:inherit;cursor:pointer}
   <div class="intro-info">60 COUNTRIES · ONE OPEN ARENA · ONE WINNER</div>
   <div id="countryGrid" class="country-grid"></div>
   <button id="startBtn" class="start-button">▶ START GAME</button>
-  <div class="intro-foot">WATCH THE MARBLES · PICK YOUR COUNTRY · WHO WILL WIN?</div>
+  <div class="intro-foot">PICK YOUR COUNTRY · WATCH THE RACE · WHO WILL WIN?</div>
  </section>
 
  <section id="hud" class="screen hidden">
@@ -79,7 +77,7 @@ button{font-family:inherit;cursor:pointer}
   <div id="announcement"></div>
   <div class="bottom-area">
    <div class="audience">WHERE ARE YOU WATCHING FROM? COMMENT YOUR COUNTRY BELOW!</div>
-   <div class="controls">
+   <div id="controls" class="controls">
     <button id="pauseBtn" class="control-btn">Ⅱ PAUSE</button>
     <button id="fullscreenBtn" class="control-btn">⛶ FULL SCREEN</button>
    </div>
@@ -89,24 +87,20 @@ button{font-family:inherit;cursor:pointer}
  <div id="sessionEnd" class="hidden">
   <div class="end-card">
    <h2>SESSION COMPLETE</h2>
-   <p>Your 60-country marble championship has finished.</p>
+   <p>The one-hour country marble championship has finished.</p>
    <button id="restartBtn">START NEW SESSION</button>
   </div>
  </div>
 </div>
 
 <script type="importmap">
-{
- "imports":{
-  "three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
- }
-}
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
 </script>
 
 <script type="module">
 import * as THREE from "three";
 
-/* COUNTRY LIST */
+/* 60 COUNTRIES */
 const countries=[
 ["USA","🇺🇸","us"],["India","🇮🇳","in"],["China","🇨🇳","cn"],
 ["Russia","🇷🇺","ru"],["UK","🇬🇧","gb"],["Australia","🇦🇺","au"],
@@ -130,250 +124,215 @@ const countries=[
 ["Malaysia","🇲🇾","my"],["Sri Lanka","🇱🇰","lk"],["Ghana","🇬🇭","gh"]
 ];
 
-/* SHOW COUNTRY LIST */
-const countryGrid=document.getElementById("countryGrid");
+const $=id=>document.getElementById(id);
 countries.forEach((c,i)=>{
  const row=document.createElement("div");
  row.className="country-row";
  row.innerHTML=`<span class="number">${String(i+1).padStart(2,"0")}</span><span class="flag">${c[1]}</span><span>${c[0]}</span>`;
- countryGrid.appendChild(row);
+ $("countryGrid").appendChild(row);
 });
 
-/* THREE.JS SCENE */
-const canvas=document.getElementById("gameCanvas");
+/* THREE SCENE */
+const canvas=$("gameCanvas");
 const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 renderer.outputColorSpace=THREE.SRGBColorSpace;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure=1.25;
+renderer.toneMappingExposure=1.2;
 
 const scene=new THREE.Scene();
 scene.background=new THREE.Color(0x050711);
-
-const camera=new THREE.OrthographicCamera(-10,10,10,-10,0.1,100);
+const camera=new THREE.OrthographicCamera(-10,10,10,-10,.1,100);
 camera.position.set(0,22,0);
 camera.lookAt(0,0,0);
 
-scene.add(new THREE.AmbientLight(0xffffff,1.5));
-const keyLight=new THREE.DirectionalLight(0xffffff,2.4);
-keyLight.position.set(-5,12,7);
-scene.add(keyLight);
+scene.add(new THREE.AmbientLight(0xffffff,1.6));
+const light=new THREE.DirectionalLight(0xffffff,2.3);
+light.position.set(-5,12,7);scene.add(light);
+const blueLight=new THREE.PointLight(0x00bfff,22,25);
+blueLight.position.set(-5,5,0);scene.add(blueLight);
+const pinkLight=new THREE.PointLight(0xff00c8,15,25);
+pinkLight.position.set(5,5,0);scene.add(pinkLight);
 
-const blueLight=new THREE.PointLight(0x00bfff,25,25);
-blueLight.position.set(-5,5,0);
-scene.add(blueLight);
-const pinkLight=new THREE.PointLight(0xff00c8,18,25);
-pinkLight.position.set(5,5,0);
-scene.add(pinkLight);
-
-/* ARENA SETTINGS */
-const ARENA_R=8.1;
-const GAP_CENTER=0;
-const GAP_SIZE=0.78;
-const MARBLE_R=0.31;
-const WALL_SEGMENTS=150;
-const marbles=[];
-let roundNumber=0;
-let alive=60;
-let eliminated=0;
-let sessionRemaining=3600;
-let gameState="intro";
-let paused=false;
-let lastFrame=0;
-let roundWait=0;
-let countdown=0;
-let countdownNumber=3;
-let winnerName="";
-let winnerFlag="";
-let audioContext=null;
-let soundEnabled=true;
+/* ARENA */
+const R=8.1;
+const GAP=.19; // narrow exit opening
+const BALL=.31;
+const SEGMENTS=180;
 
 const floor=new THREE.Mesh(
- new THREE.CircleGeometry(ARENA_R+1.8,100),
- new THREE.MeshStandardMaterial({color:0x080e20,roughness:.8,metalness:.25})
+ new THREE.CircleGeometry(R+1.8,100),
+ new THREE.MeshStandardMaterial({color:0x080e20,roughness:.85,metalness:.2})
 );
 floor.rotation.x=-Math.PI/2;
 floor.position.y=-.08;
 scene.add(floor);
 
-/* ARENA NEON RING */
-const ringGroup=new THREE.Group();
-scene.add(ringGroup);
+const grid=new THREE.GridHelper(22,22,0x14345a,0x10213b);
+grid.position.y=-.055;scene.add(grid);
 
-const ringPoints=[];
-for(let i=0;i<=240;i++){
- const a=i/240*Math.PI*2;
- ringPoints.push(new THREE.Vector3(Math.cos(a)*ARENA_R,.12,Math.sin(a)*ARENA_R));
+/* Draw only the open arc: no fake closed circle across the exit */
+const arcPoints=[];
+for(let i=0;i<=300;i++){
+ const a=GAP/2+i/300*(Math.PI*2-GAP);
+ arcPoints.push(new THREE.Vector3(Math.cos(a)*R,.13,Math.sin(a)*R));
 }
-const ringGeometry=new THREE.BufferGeometry().setFromPoints(ringPoints);
-const ringLine=new THREE.Line(ringGeometry,new THREE.LineBasicMaterial({color:0x00dfff}));
-ringGroup.add(ringLine);
-
-const glowRing=new THREE.Mesh(
- new THREE.TorusGeometry(ARENA_R,.035,8,220),
- new THREE.MeshBasicMaterial({color:0x008cff,transparent:true,opacity:.5})
+const arc=new THREE.Line(
+ new THREE.BufferGeometry().setFromPoints(arcPoints),
+ new THREE.LineBasicMaterial({color:0x4bbcff})
 );
-glowRing.rotation.x=Math.PI/2;
-glowRing.position.y=.13;
-ringGroup.add(glowRing);
+scene.add(arc);
 
-/* WALL SEGMENTS: LEAVE ONE OPENING ON THE RIGHT */
+const glow=new THREE.Mesh(
+ new THREE.TorusGeometry(R,.035,8,240),
+ new THREE.MeshBasicMaterial({color:0x008cff,transparent:true,opacity:.4})
+);
+glow.rotation.x=Math.PI/2;
+glow.position.y=.12;
+scene.add(glow);
+
+/* Physical segmented ring walls with a small gap */
+const wallGroup=new THREE.Group();scene.add(wallGroup);
 const wallMaterial=new THREE.MeshStandardMaterial({
- color:0x123b62,emissive:0x006dff,emissiveIntensity:1.3,
- metalness:.65,roughness:.3
+ color:0x17436c,emissive:0x087dff,emissiveIntensity:1.35,
+ metalness:.55,roughness:.35
 });
-const wallGroup=new THREE.Group();
-scene.add(wallGroup);
-
-for(let i=0;i<WALL_SEGMENTS;i++){
- const angle=(i+.5)/WALL_SEGMENTS*Math.PI*2;
- let diff=Math.atan2(Math.sin(angle-GAP_CENTER),Math.cos(angle-GAP_CENTER));
- if(Math.abs(diff)<GAP_SIZE/2) continue;
-
- const length=(Math.PI*2*ARENA_R)/WALL_SEGMENTS*1.08;
- const wall=new THREE.Mesh(new THREE.BoxGeometry(length,.8,.22),wallMaterial);
- wall.position.set(Math.cos(angle)*ARENA_R,.34,Math.sin(angle)*ARENA_R);
- wall.rotation.y=-angle;
+for(let i=0;i<SEGMENTS;i++){
+ const a=(i+.5)/SEGMENTS*Math.PI*2;
+ const d=Math.atan2(Math.sin(a),Math.cos(a));
+ if(Math.abs(d)<GAP/2)continue;
+ const len=(Math.PI*2*R)/SEGMENTS*1.08;
+ const wall=new THREE.Mesh(new THREE.BoxGeometry(len,.72,.20),wallMaterial);
+ wall.position.set(Math.cos(a)*R,.32,Math.sin(a)*R);
+ wall.rotation.y=-a;
  wallGroup.add(wall);
 }
-const gapMarker=new THREE.Group();
-scene.add(gapMarker);
-const markerMat=new THREE.MeshBasicMaterial({color:0xff3b85});
+const gateMarks=new THREE.Group();scene.add(gateMarks);
 for(const side of [-1,1]){
- const a=side*GAP_SIZE/2;
- const marker=new THREE.Mesh(new THREE.BoxGeometry(.13,.95,.3),markerMat);
- marker.position.set(Math.cos(a)*ARENA_R,.35,Math.sin(a)*ARENA_R);
- marker.rotation.y=-a;
- gapMarker.add(marker);
+ const a=side*GAP/2;
+ const post=new THREE.Mesh(
+  new THREE.BoxGeometry(.12,.9,.28),
+  new THREE.MeshBasicMaterial({color:0xff3b85})
+ );
+ post.position.set(Math.cos(a)*R,.35,Math.sin(a)*R);
+ post.rotation.y=-a;gateMarks.add(post);
 }
 
-/* SMALL FLOOR GRID */
-const grid=new THREE.GridHelper(22,22,0x14345a,0x10213b);
-grid.position.y=-.055;
-scene.add(grid);
+/* STATE */
+const marbles=[];
+const flagCache=new Map();
+const loader=new THREE.TextureLoader();
+loader.crossOrigin="anonymous";
+
+let round=0,alive=60,eliminated=0;
+let sessionLeft=3600;
+let state="intro",paused=false;
+let last=0,countdownLeft=0,intermission=0;
+let eliminationQueue=[],displayQueue=[],displayLeft=0;
+let voiceQueue=[],speaking=false;
+let controlsTimer=null;
+let audio=null,rollGain=null,rollOsc=null,rollFilter=null;
+let soundReady=false;
+
+/* AUDIO: browser-generated effects */
+function setupAudio(){
+ if(audio)return;
+ try{
+  audio=new (window.AudioContext||window.webkitAudioContext)();
+
+  // Soft rolling ambience, audible but not overpowering.
+  rollOsc=audio.createOscillator();
+  rollOsc.type="sawtooth";
+  rollOsc.frequency.value=48;
+  rollFilter=audio.createBiquadFilter();
+  rollFilter.type="lowpass";
+  rollFilter.frequency.value=105;
+  rollGain=audio.createGain();
+  rollGain.gain.value=0;
+  rollOsc.connect(rollFilter);
+  rollFilter.connect(rollGain);
+  rollGain.connect(audio.destination);
+  rollOsc.start();
+  soundReady=true;
+ }catch(e){soundReady=false;}
+}
+
+function tone(freq=500,duration=.12,type="sine",volume=.05){
+ if(!audio||!soundReady)return;
+ try{
+  const osc=audio.createOscillator();
+  const gain=audio.createGain();
+  osc.type=type;
+  osc.frequency.setValueAtTime(freq,audio.currentTime);
+  gain.gain.setValueAtTime(volume,audio.currentTime);
+  gain.gain.exponentialRampToValueAtTime(.001,audio.currentTime+duration);
+  osc.connect(gain);gain.connect(audio.destination);
+  osc.start();osc.stop(audio.currentTime+duration);
+ }catch(e){}
+}
+function countdownSound(n){
+ if(n===3)tone(440,.22,"sine",.09);
+ if(n===2)tone(560,.22,"sine",.09);
+ if(n===1)tone(720,.28,"sine",.1);
+ if(n===0){
+  tone(880,.18,"sawtooth",.08);
+  setTimeout(()=>tone(1100,.35,"sine",.09),160);
+ }
+}
+function rollingSound(on){
+ if(!audio||!rollGain)return;
+ const target=on?.018:0;
+ rollGain.gain.setTargetAtTime(target,audio.currentTime,.3);
+}
+function collisionSound(strong=false){
+ tone(strong?260:360,strong?.11:.055,"triangle",strong?.045:.022);
+}
+function gateBounceSound(){
+ tone(185,.09,"square",.025);
+}
+
+/* VOICE QUEUE: never interrupt the previous country */
+function addVoice(name){
+ voiceQueue.push(name);
+ processVoiceQueue();
+}
+function processVoiceQueue(){
+ if(speaking||!voiceQueue.length||!("speechSynthesis" in window))return;
+ speaking=true;
+ const name=voiceQueue.shift();
+ const u=new SpeechSynthesisUtterance(name+" eliminated");
+ u.lang="en-US";u.rate=.88;u.pitch=1;u.volume=.85;
+ u.onend=()=>{speaking=false;setTimeout(processVoiceQueue,250)};
+ u.onerror=()=>{speaking=false;setTimeout(processVoiceQueue,250)};
+ speechSynthesis.speak(u);
+}
 
 /* FLAG TEXTURES */
-const textureLoader=new THREE.TextureLoader();
-textureLoader.crossOrigin="anonymous";
-const flagCache=new Map();
-
-function makeFallbackTexture(country){
- const c=document.createElement("canvas");
- c.width=512;c.height=256;
+function fallbackTexture(country){
+ const c=document.createElement("canvas");c.width=512;c.height=256;
  const ctx=c.getContext("2d");
- ctx.fillStyle="#182846";ctx.fillRect(0,0,512,256);
- ctx.fillStyle="#ffffff";ctx.font="bold 100px Arial";
- ctx.textAlign="center";ctx.textBaseline="middle";
+ ctx.fillStyle="#162846";ctx.fillRect(0,0,512,256);
+ ctx.font="150px Arial";ctx.textAlign="center";ctx.textBaseline="middle";
  ctx.fillText(country[1],256,128);
- const t=new THREE.CanvasTexture(c);
- t.colorSpace=THREE.SRGBColorSpace;
+ const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;
  return t;
 }
-function getFlagTexture(country){
+function flagTexture(country){
  const code=country[2];
- if(flagCache.has(code)) return flagCache.get(code);
- const fallback=makeFallbackTexture(country);
+ if(flagCache.has(code))return flagCache.get(code);
+ const fallback=fallbackTexture(country);
  flagCache.set(code,fallback);
- textureLoader.load(
-  `https://flagcdn.com/w640/${code}.png`,
-  texture=>{
-   texture.colorSpace=THREE.SRGBColorSpace;
-   texture.anisotropy=renderer.capabilities.getMaxAnisotropy();
-   flagCache.set(code,texture);
-   const marble=marbles.find(m=>m.country[2]===code);
-   if(marble) marble.mesh.material.map=texture,marble.mesh.material.needsUpdate=true;
-  },
-  undefined,
-  ()=>{}
- );
+ loader.load(`https://flagcdn.com/w640/${code}.png`,t=>{
+  t.colorSpace=THREE.SRGBColorSpace;
+  t.anisotropy=renderer.capabilities.getMaxAnisotropy();
+  flagCache.set(code,t);
+  const m=marbles.find(v=>v.country[2]===code);
+  if(m){m.mesh.material.map=t;m.mesh.material.needsUpdate=true;}
+ },undefined,()=>{});
  return fallback;
 }
 
-/* MARBLE CREATION */
-function createMarble(country,index,x,z){
- const geometry=new THREE.SphereGeometry(MARBLE_R,32,24);
- const material=new THREE.MeshStandardMaterial({
-  map:getFlagTexture(country),roughness:.25,metalness:.12
- });
- const mesh=new THREE.Mesh(geometry,material);
- mesh.position.set(x,MARBLE_R,z);
- mesh.castShadow=true;
- scene.add(mesh);
-
- const glow=new THREE.Mesh(
-  new THREE.SphereGeometry(MARBLE_R*1.08,20,16),
-  new THREE.MeshBasicMaterial({color:0x42dfff,transparent:true,opacity:.075,side:THREE.BackSide})
- );
- mesh.add(glow);
-
- const speed=2.2+Math.random()*2.4;
- const angle=Math.random()*Math.PI*2;
- const marble={
-  country,mesh,x,z,
-  vx:Math.cos(angle)*speed,
-  vz:Math.sin(angle)*speed,
-  spinX:(Math.random()-.5)*5,
-  spinZ:(Math.random()-.5)*5,
-  active:true,
-  id:index
- };
- marbles.push(marble);
- return marble;
-}
-
-/* SIMPLE ARCADE PHYSICS */
-function spawnPositions(){
- const positions=[];
- const minDistance=MARBLE_R*2.25;
- let attempts=0;
- while(positions.length<countries.length && attempts<30000){
-  attempts++;
-  const angle=Math.random()*Math.PI*2;
-  const radius=Math.sqrt(Math.random())*(ARENA_R-1.2);
-  const x=Math.cos(angle)*radius;
-  const z=Math.sin(angle)*radius;
-  if(positions.every(p=>(p.x-x)**2+(p.z-z)**2>minDistance**2)){
-   positions.push({x,z});
-  }
- }
- if(positions.length<countries.length){
-  for(let i=positions.length;i<countries.length;i++){
-   const a=i/countries.length*Math.PI*2;
-   positions.push({x:Math.cos(a)*5,z:Math.sin(a)*5});
-  }
- }
- return positions;
-}
-
-function playTone(freq=500,duration=.08,type="sine",volume=.045){
- if(!soundEnabled)return;
- try{
-  if(!audioContext) audioContext=new (window.AudioContext||window.webkitAudioContext)();
-  if(audioContext.state==="suspended")audioContext.resume();
-  const osc=audioContext.createOscillator();
-  const gain=audioContext.createGain();
-  osc.type=type;
-  osc.frequency.setValueAtTime(freq,audioContext.currentTime);
-  gain.gain.setValueAtTime(volume,audioContext.currentTime);
-  gain.gain.exponentialRampToValueAtTime(.001,audioContext.currentTime+duration);
-  osc.connect(gain);gain.connect(audioContext.destination);
-  osc.start();osc.stop(audioContext.currentTime+duration);
- }catch(e){}
-}
-
-function speakCountry(name){
- if(!("speechSynthesis" in window))return;
- try{
-  speechSynthesis.cancel();
-  const utterance=new SpeechSynthesisUtterance(name+" eliminated");
-  utterance.lang="en-US";
-  utterance.rate=1;
-  utterance.pitch=1.05;
-  utterance.volume=.8;
-  speechSynthesis.speak(utterance);
- }catch(e){}
-}
-
+/* MARBLES */
 function clearMarbles(){
  for(const m of marbles){
   scene.remove(m.mesh);
@@ -382,286 +341,335 @@ function clearMarbles(){
  }
  marbles.length=0;
 }
+function spawnPositions(){
+ const result=[],min=BALL*2.25;
+ let attempts=0;
+ while(result.length<countries.length&&attempts<50000){
+  attempts++;
+  const a=Math.random()*Math.PI*2;
+  const r=Math.sqrt(Math.random())*(R-1.1);
+  const x=Math.cos(a)*r,z=Math.sin(a)*r;
+  if(result.every(p=>(p.x-x)**2+(p.z-z)**2>min*min))result.push({x,z});
+ }
+ while(result.length<countries.length){
+  const i=result.length,a=i/countries.length*Math.PI*2;
+  result.push({x:Math.cos(a)*5,z:Math.sin(a)*5});
+ }
+ return result;
+}
+function createMarble(country,index,pos){
+ const mesh=new THREE.Mesh(
+  new THREE.SphereGeometry(BALL,32,24),
+  new THREE.MeshStandardMaterial({map:flagTexture(country),roughness:.26,metalness:.12})
+ );
+ mesh.position.set(pos.x,BALL,pos.z);
+ scene.add(mesh);
+ const halo=new THREE.Mesh(
+  new THREE.SphereGeometry(BALL*1.08,18,14),
+  new THREE.MeshBasicMaterial({color:0x42dfff,transparent:true,opacity:.055,side:THREE.BackSide})
+ );
+ mesh.add(halo);
 
+ const a=Math.random()*Math.PI*2;
+ // Deliberately moderate initial speeds for a longer, readable race.
+ const speed=1.65+Math.random()*1.05;
+ marbles.push({
+  country,mesh,x:pos.x,z:pos.z,
+  vx:Math.cos(a)*speed,vz:Math.sin(a)*speed,
+  active:true,index,
+  spinX:(Math.random()-.5)*3,
+  spinZ:(Math.random()-.5)*3
+ });
+}
+
+/* UI HELPERS */
+function announcement(main,sub="",type=""){
+ const el=$("announcement");
+ el.className=type;
+ el.innerHTML=main+(sub?`<small>${sub}</small>`:"");
+}
+function clearAnnouncement(){
+ $("announcement").innerHTML="";
+ $("announcement").className="";
+}
+function updateHud(){
+ $("aliveCount").textContent=alive;
+ $("outCount").textContent=eliminated;
+ const sec=Math.max(0,Math.ceil(sessionLeft));
+ $("timer").textContent=String(Math.floor(sec/60)).padStart(2,"0")+":"+String(sec%60).padStart(2,"0");
+}
 function startRound(){
  clearMarbles();
- roundNumber++;
- alive=countries.length;
- eliminated=0;
- winnerName="";
- winnerFlag="";
+ eliminationQueue=[];
+ displayQueue=[];
+ displayLeft=0;
+ round++;
+ alive=60;eliminated=0;
  const shuffled=[...countries].sort(()=>Math.random()-.5);
  const positions=spawnPositions();
-
- shuffled.forEach((country,i)=>{
-  createMarble(country,i,positions[i].x,positions[i].z);
- });
- document.getElementById("roundLabel").textContent="ROUND "+roundNumber;
+ shuffled.forEach((c,i)=>createMarble(c,i,positions[i]));
+ $("roundLabel").textContent="ROUND "+round;
  updateHud();
- countdownNumber=3;
- countdown=3.6;
- gameState="countdown";
- showAnnouncement("3");
+ countdownLeft=4.2;
+ state="countdown";
+ announcement("3");
+ countdownSound(3);
 }
 
-function showAnnouncement(text,small=""){
- const el=document.getElementById("announcement");
- el.innerHTML=text+(small?`<small>${small}</small>`:"");
-}
-function hideAnnouncement(){
- document.getElementById("announcement").innerHTML="";
-}
-
-function eliminateMarble(m){
+/* ELIMINATION ANNOUNCEMENT QUEUE */
+function eliminate(m){
  if(!m.active)return;
  m.active=false;
- alive--;
- eliminated++;
+ alive--;eliminated++;
  scene.remove(m.mesh);
  m.mesh.geometry.dispose();
  m.mesh.material.dispose();
  updateHud();
- playTone(210,.2,"triangle",.07);
- speakCountry(m.country[0]);
- showAnnouncement("ELIMINATED",m.country[1]+" "+m.country[0]);
- setTimeout(()=>{
-  if(gameState==="running" && alive>1)hideAnnouncement();
- },1100);
+
+ eliminationQueue.push(m);
+ addVoice(m.country[0]);
+ tone(220,.18,"triangle",.065);
+
  if(alive===1){
   const winner=marbles.find(v=>v.active);
   if(winner){
-   winnerName=winner.country[0];
-   winnerFlag=winner.country[1];
-   gameState="winner";
-   roundWait=5;
-   showAnnouncement("🏆 "+winnerFlag+" "+winnerName,"ROUND WINNER");
-   playTone(660,.4,"sine",.08);
-   setTimeout(()=>playTone(880,.5,"sine",.08),300);
+   state="winner";
+   intermission=5.5;
+   displayQueue=[];
+   displayLeft=0;
+   announcement("🏆 "+winner.country[1]+" "+winner.country[0],"ROUND WINNER");
+   tone(660,.35,"sine",.08);
+   setTimeout(()=>tone(880,.45,"sine",.08),250);
+  }
+ }
+}
+function updateEliminationDisplay(dt){
+ if(state!=="running")return;
+ if(displayLeft>0)displayLeft-=dt;
+ if(displayLeft<=0){
+  if(displayQueue.length){
+   const m=displayQueue.shift();
+   announcement(m.country[1]+" "+m.country[0],"ELIMINATED","elimination");
+   displayLeft=2.4;
+  }else if(eliminationQueue.length){
+   const m=eliminationQueue.shift();
+   displayQueue.push(m);
+  }else{
+   clearAnnouncement();
   }
  }
 }
 
-function updateHud(){
- document.getElementById("aliveCount").textContent=alive;
- document.getElementById("outCount").textContent=eliminated;
+/* PHYSICS */
+function gapAngle(x,z){
+ return Math.atan2(z,x);
 }
-
-function updateTimer(){
- const total=Math.max(0,Math.ceil(sessionRemaining));
- const mins=Math.floor(total/60);
- const secs=total%60;
- document.getElementById("timer").textContent=
-  String(mins).padStart(2,"0")+":"+String(secs).padStart(2,"0");
+function inGap(x,z){
+ return Math.abs(Math.atan2(Math.sin(gapAngle(x,z)),Math.cos(gapAngle(x,z))))<GAP/2;
 }
-
-function normalizeAngle(a){
- return Math.atan2(Math.sin(a),Math.cos(a));
-}
-function isInGap(x,z){
- const a=normalizeAngle(Math.atan2(z,x)-GAP_CENTER);
- return Math.abs(a)<GAP_SIZE/2;
-}
-
-function physicsStep(dt){
+function physics(dt){
  const active=marbles.filter(m=>m.active);
 
- /* MOVE AND ROTATE */
  for(const m of active){
-  m.x+=m.vx*dt;
-  m.z+=m.vz*dt;
-
+  m.x+=m.vx*dt;m.z+=m.vz*dt;
   const speed=Math.hypot(m.vx,m.vz);
-  if(speed<1.1){
+  if(speed<.8){
    const a=Math.random()*Math.PI*2;
-   m.vx+=Math.cos(a)*.18;
-   m.vz+=Math.sin(a)*.18;
+   m.vx+=Math.cos(a)*.14;m.vz+=Math.sin(a)*.14;
   }
-  const maxSpeed=6.5;
-  const newSpeed=Math.hypot(m.vx,m.vz);
-  if(newSpeed>maxSpeed){
-   m.vx=m.vx/newSpeed*maxSpeed;
-   m.vz=m.vz/newSpeed*maxSpeed;
-  }
-
-  m.mesh.position.set(m.x,MARBLE_R,m.z);
-  m.mesh.rotation.x+=m.vz*dt/MARBLE_R;
-  m.mesh.rotation.z-=m.vx*dt/MARBLE_R;
+  const s=Math.hypot(m.vx,m.vz),max=4.2;
+  if(s>max){m.vx=m.vx/s*max;m.vz=m.vz/s*max;}
+  m.mesh.position.set(m.x,BALL,m.z);
+  m.mesh.rotation.x+=m.vz*dt/BALL;
+  m.mesh.rotation.z-=m.vx*dt/BALL;
  }
 
- /* MARBLE-TO-MARBLE COLLISIONS */
+ // Marble-to-marble impacts
+ let impacts=0;
  for(let i=0;i<active.length;i++){
   const a=active[i];
   for(let j=i+1;j<active.length;j++){
    const b=active[j];
-   let dx=b.x-a.x;
-   let dz=b.z-a.z;
+   let dx=b.x-a.x,dz=b.z-a.z;
    let dist=Math.hypot(dx,dz);
-   const min=MARBLE_R*2;
+   const min=BALL*2;
    if(dist<min){
     if(dist<.0001){dx=.01;dz=.01;dist=.014;}
     const nx=dx/dist,nz=dz/dist;
     const overlap=min-dist;
-    a.x-=nx*overlap*.5;
-    a.z-=nz*overlap*.5;
-    b.x+=nx*overlap*.5;
-    b.z+=nz*overlap*.5;
-
+    a.x-=nx*overlap*.5;a.z-=nz*overlap*.5;
+    b.x+=nx*overlap*.5;b.z+=nz*overlap*.5;
     const rel=(b.vx-a.vx)*nx+(b.vz-a.vz)*nz;
     if(rel<0){
-     const impulse=-(1.75)*rel/2;
-     a.vx-=impulse*nx;
-     a.vz-=impulse*nz;
-     b.vx+=impulse*nx;
-     b.vz+=impulse*nz;
-     if(Math.random()<.045)playTone(420+Math.random()*260,.035,"square",.012);
+     const impulse=-.88*rel/2;
+     a.vx-=impulse*nx;a.vz-=impulse*nz;
+     b.vx+=impulse*nx;b.vz+=impulse*nz;
+     impacts++;
     }
    }
   }
  }
+ if(impacts>0&&Math.random()<.32)collisionSound(impacts>3);
 
- /* OPEN RING: MARBLES CAN ESCAPE ONLY THROUGH THE GAP */
+ // Ring collision or exit
  for(const m of active){
-  const dist=Math.hypot(m.x,m.z);
-  if(dist>ARENA_R-MARBLE_R*.25){
-   if(isInGap(m.x,m.z)){
-    if(dist>ARENA_R+MARBLE_R*1.2){
-     eliminateMarble(m);
+  const d=Math.hypot(m.x,m.z);
+  if(d>R-BALL*.3){
+   if(inGap(m.x,m.z)){
+    // A marble must actually pass beyond the outer edge to be eliminated.
+    if(d>R+BALL*1.45){
+     eliminate(m);
     }
    }else{
-    const nx=m.x/dist,nz=m.z/dist;
+    const nx=m.x/d,nz=m.z/d;
     const outward=m.vx*nx+m.vz*nz;
     if(outward>0){
-     m.vx-=1.85*outward*nx;
-     m.vz-=1.85*outward*nz;
+     m.vx-=1.82*outward*nx;
+     m.vz-=1.82*outward*nz;
+     if(Math.random()<.09)gateBounceSound();
     }
-    const safe=ARENA_R-MARBLE_R*.65;
-    m.x=nx*safe;
-    m.z=nz*safe;
+    const safe=R-BALL*.65;
+    m.x=nx*safe;m.z=nz*safe;
    }
   }
  }
 }
 
-/* GAME FLOW */
+/* SESSION */
 function beginSession(){
- sessionRemaining=3600;
- roundNumber=0;
- paused=false;
- document.getElementById("intro").classList.add("hidden");
- document.getElementById("sessionEnd").classList.add("hidden");
- document.getElementById("hud").classList.remove("hidden");
- document.getElementById("pauseBtn").textContent="Ⅱ PAUSE";
- gameState="starting";
+ sessionLeft=3600;round=0;paused=false;
+ $("intro").classList.add("hidden");
+ $("sessionEnd").classList.add("hidden");
+ $("hud").classList.remove("hidden");
+ $("pauseBtn").textContent="Ⅱ PAUSE";
+ eliminationQueue=[];displayQueue=[];voiceQueue=[];
+ if("speechSynthesis" in window)speechSynthesis.cancel();
  startRound();
- updateTimer();
 }
-
-function endSession(){
- gameState="ended";
- paused=false;
- hideAnnouncement();
- document.getElementById("sessionEnd").classList.remove("hidden");
- document.getElementById("pauseBtn").textContent="Ⅱ PAUSE";
+function finishSession(){
+ state="ended";paused=false;
+ rollingSound(false);
+ clearAnnouncement();
+ $("sessionEnd").classList.remove("hidden");
 }
-
 function togglePause(){
- if(gameState==="intro"||gameState==="ended")return;
+ if(state==="intro"||state==="ended")return;
  paused=!paused;
- document.getElementById("pauseBtn").textContent=paused?"▶ RESUME":"Ⅱ PAUSE";
+ $("pauseBtn").textContent=paused?"▶ RESUME":"Ⅱ PAUSE";
  if(paused){
-  showAnnouncement("PAUSED","PRESS RESUME TO CONTINUE");
+  rollingSound(false);
+  announcement("PAUSED","PRESS RESUME TO CONTINUE");
  }else{
-  hideAnnouncement();
-  lastFrame=performance.now();
+  clearAnnouncement();
+  last=performance.now();
  }
 }
 
+/* AUTO-HIDE CONTROLS */
+function revealControls(){
+ $("controls").classList.remove("invisible");
+ clearTimeout(controlsTimer);
+ if(!paused){
+  controlsTimer=setTimeout(()=>{
+   if(!paused)$("controls").classList.add("invisible");
+  },4500);
+ }
+}
+["pointermove","pointerdown","touchstart","mousemove"].forEach(ev=>{
+ window.addEventListener(ev,revealControls,{passive:true});
+});
+revealControls();
+
+/* RESIZE: KEEP ARENA VISIBLE ON PORTRAIT AND LANDSCAPE */
 function resize(){
- const w=window.innerWidth;
- const h=window.innerHeight;
+ const w=window.innerWidth,h=window.innerHeight;
  renderer.setSize(w,h,false);
  const aspect=w/h;
- const viewHeight=20/Math.max(aspect,.45);
- camera.left=-10;
- camera.right=10;
- camera.top=viewHeight/2;
- camera.bottom=-viewHeight/2;
+ const viewHeight=20/Math.max(aspect,.42);
+ camera.left=-10;camera.right=10;
+ camera.top=viewHeight/2;camera.bottom=-viewHeight/2;
  camera.updateProjectionMatrix();
 }
 window.addEventListener("resize",resize);
 resize();
 
-/* MAIN ANIMATION LOOP */
+/* MAIN LOOP */
 function animate(now){
  requestAnimationFrame(animate);
- const dt=Math.min((now-lastFrame)/1000,.035)||0;
- lastFrame=now;
+ const dt=Math.min((now-last)/1000,.025)||0;
+ last=now;
 
- if(!paused && gameState!=="intro" && gameState!=="ended"){
-  sessionRemaining-=dt;
-  if(sessionRemaining<=0){
-   sessionRemaining=0;
-   updateTimer();
-   endSession();
+ if(!paused&&state!=="intro"&&state!=="ended"){
+  sessionLeft-=dt;
+  if(sessionLeft<=0){
+   sessionLeft=0;updateHud();finishSession();
   }else{
-   updateTimer();
+   updateHud();
 
-   if(gameState==="countdown"){
-    countdown-=dt;
-    const n=Math.ceil(countdown);
-    if(n!==countdownNumber && n>0){
-     countdownNumber=n;
-     showAnnouncement(String(n));
-     playTone(500,.12,"sine",.04);
+   if(state==="countdown"){
+    countdownLeft-=dt;
+    const n=Math.ceil(countdownLeft);
+    if(n>=1&&n!==countdownLast){
+     countdownLast=n;
+     announcement(String(n));
+     countdownSound(n);
     }
-    if(countdown<=0){
-     gameState="running";
-     showAnnouncement("GO!");
-     playTone(850,.25,"sine",.06);
-     setTimeout(()=>{if(gameState==="running"&&!paused)hideAnnouncement()},700);
+    if(countdownLeft<=0){
+     state="running";
+     announcement("GO!");
+     countdownSound(0);
+     rollingSound(true);
+     goDisplayLeft=1.1;
     }
-   }
-   else if(gameState==="running"){
-    physicsStep(dt);
-   }
-   else if(gameState==="winner"){
-    roundWait-=dt;
-    if(roundWait<=0 && sessionRemaining>0){
+   }else if(state==="running"){
+    physics(dt);
+    updateEliminationDisplay(dt);
+    if(goDisplayLeft>0){
+     goDisplayLeft-=dt;
+     if(goDisplayLeft<=0&&displayLeft<=0)clearAnnouncement();
+    }
+   }else if(state==="winner"){
+    intermission-=dt;
+    if(intermission<=0&&sessionLeft>0){
      startRound();
     }
    }
   }
  }
 
- /* gentle ring glow animation */
- glowRing.material.opacity=.35+Math.sin(now*.002)*.12;
+ glow.material.opacity=.32+Math.sin(now*.002)*.1;
  renderer.render(scene,camera);
 }
+let countdownLast=3,goDisplayLeft=0;
 requestAnimationFrame(animate);
 
 /* BUTTONS */
-document.getElementById("startBtn").addEventListener("click",()=>{
+$("startBtn").addEventListener("click",()=>{
+ setupAudio();
+ if(audio?.state==="suspended")audio.resume();
  beginSession();
+ revealControls();
  if(document.documentElement.requestFullscreen){
   document.documentElement.requestFullscreen().catch(()=>{});
  }
 });
-
-document.getElementById("pauseBtn").addEventListener("click",togglePause);
-
-document.getElementById("fullscreenBtn").addEventListener("click",()=>{
+$("pauseBtn").addEventListener("click",()=>{
+ togglePause();
+ revealControls();
+});
+$("fullscreenBtn").addEventListener("click",()=>{
  if(!document.fullscreenElement){
   document.documentElement.requestFullscreen?.().catch(()=>{});
  }else{
   document.exitFullscreen?.().catch(()=>{});
  }
+ revealControls();
 });
-
-document.getElementById("restartBtn").addEventListener("click",()=>{
- beginSession();
+$("restartBtn").addEventListener("click",()=>{
+ setupAudio();beginSession();
+ $("sessionEnd").classList.add("hidden");
 });
-
-updateTimer();
+updateHud();
 </script>
 </body>
 </html>
